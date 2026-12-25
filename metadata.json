@@ -1,0 +1,8 @@
+{
+  "name": "Remix RoboForge – Learn. Build. Code. Create.",
+  "description": "An interactive robotics engineering learning platform with structured lessons, searchable electronic components, circuit wiring diagrams, Arduino code lab, step-by-step Build Lab tutorials, and student progress tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

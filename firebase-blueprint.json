@@ -1,0 +1,168 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student account profile and learning progress summary stored per user UID (owner-only access to protect PII).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Student display name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Student email address (strictly owner-only read).",
+          "maxLength": 160
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional avatar URL.",
+          "maxLength": 500
+        },
+        "bio": {
+          "type": "string",
+          "description": "Short student robotics goal or school note.",
+          "maxLength": 240
+        },
+        "experienceLevel": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Advanced", "Expert"],
+          "description": "Self-selected or earned robotics track level."
+        },
+        "completedLessons": {
+          "type": "array",
+          "description": "Bounded list of completed lesson IDs (max 40)."
+        },
+        "completedProjects": {
+          "type": "array",
+          "description": "Bounded list of completed project IDs (max 20)."
+        },
+        "savedProjects": {
+          "type": "array",
+          "description": "Bounded list of saved/bookmarked project IDs (max 20)."
+        },
+        "completedSteps": {
+          "type": "array",
+          "description": "Bounded list of completed Build Lab step keys in projectId:step format (max 150)."
+        },
+        "streakDays": {
+          "type": "number",
+          "description": "Current daily learning streak in days."
+        },
+        "lastActiveDate": {
+          "type": "string",
+          "description": "Last active calendar date in YYYY-MM-DD format.",
+          "maxLength": 12,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "quizScoreTotal": {
+          "type": "number",
+          "description": "Sum of best or recorded quiz percentages."
+        },
+        "quizCount": {
+          "type": "number",
+          "description": "Total number of recorded quiz attempts."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "experienceLevel",
+        "completedLessons",
+        "completedProjects",
+        "savedProjects",
+        "completedSteps",
+        "streakDays",
+        "lastActiveDate",
+        "quizScoreTotal",
+        "quizCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Individual robotics quiz attempt recorded inside a student's private subcollection.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lessonId": {
+          "type": "string",
+          "description": "ID of the lesson or module quiz.",
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lessonTitle": {
+          "type": "string",
+          "description": "Readable title of the quiz module.",
+          "maxLength": 120
+        },
+        "score": {
+          "type": "number",
+          "description": "Percentage score from 0 to 100."
+        },
+        "correctCount": {
+          "type": "number",
+          "description": "Number of correct answers."
+        },
+        "totalQuestions": {
+          "type": "number",
+          "description": "Total questions in the quiz."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of quiz completion."
+        }
+      },
+      "required": [
+        "uid",
+        "lessonId",
+        "lessonTitle",
+        "score",
+        "correctCount",
+        "totalQuestions",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Owner-only student profile, progress arrays, streak, and aggregate quiz metrics."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": {
+        "$ref": "#/entities/QuizAttempt"
+      },
+      "description": "Owner-only historical quiz attempts linked to parent user profile."
+    }
+  }
+}
